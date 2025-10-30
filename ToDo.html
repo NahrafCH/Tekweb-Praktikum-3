@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Todo List</title>
+    <style>
+        .todo-container {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .todo-item {
+            margin: 10px 0;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 5px;
+        }
+        button {
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="todo-container">
+        <h2>Apa Yang Harus Gw Lakuin</h2>
+        <div>
+            <input type="text" id="todoInput" placeholder="Bikin Tugas Baru...">
+            <button onclick="addTodo()">Add</button>
+        </div>
+        <ul id="todoList"></ul>
+    </div>
+
+    <script>
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const list = document.getElementById('todoList');
+            
+            if (input.value !== '') {
+                const li = document.createElement('li');
+                li.className = 'todo-item';
+                li.innerHTML = `
+                    <input type="checkbox">
+                    <span>${input.value}</span>
+                    <button onclick="this.parentElement.remove()">Delete</button>
+                `;
+                list.appendChild(li);
+                input.value = '';
+            }
+        }
+    </script>
+</body>
+</html>
